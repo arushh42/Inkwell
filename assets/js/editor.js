@@ -212,6 +212,17 @@
   const coverPreview = form.querySelector('[data-cover-preview]');
   const dropzone = form.querySelector('[data-dropzone]');
 
+  const coverHint = form.querySelector('[data-cover-hint]');
+  const picker = form.querySelector('[data-cover-picker]');
+  const stockRadios = picker ? [...picker.querySelectorAll('input[name="stockCover"]')] : [];
+
+  const showPreview = (src) => {
+    coverPreview.src = src;
+    coverPreview.hidden = !src;
+    dropzone.classList.toggle('has-image', !!src);
+    if (src && coverHint && T.coverReplace) coverHint.textContent = T.coverReplace;
+  };
+
   coverInput?.addEventListener('change', () => {
     const file = coverInput.files[0];
     if (!file) return;
@@ -220,11 +231,52 @@
       coverInput.value = '';
       return;
     }
-    coverPreview.src = URL.createObjectURL(file);
-    coverPreview.hidden = false;
-    dropzone.classList.add('has-image');
+    // an upload replaces any library pick
+    stockRadios.forEach((radio) => { radio.checked = false; });
+    showPreview(URL.createObjectURL(file));
     dirty = true;
   });
+
+  // --- cover library ----------------------------------------------------------
+
+  if (picker) {
+    const checked = () => stockRadios.find((radio) => radio.checked) || null;
+    let before = null; // selection when the picker opened, restored on cancel
+
+    form.querySelector('[data-cover-library]').addEventListener('click', () => {
+      before = checked();
+      picker.showModal();
+      (before || stockRadios[0]).focus();
+    });
+
+    const cancel = () => {
+      stockRadios.forEach((radio) => { radio.checked = radio === before; });
+      picker.close();
+    };
+    const done = () => {
+      const pick = checked();
+      picker.close();
+      if (!pick || pick === before) return;
+      coverInput.value = ''; // a library pick replaces any upload
+      showPreview(pick.parentElement.querySelector('img').src);
+      dirty = true;
+    };
+
+    picker.querySelectorAll('[data-picker-cancel]').forEach((btn) => btn.addEventListener('click', cancel));
+    picker.querySelector('[data-picker-done]').addEventListener('click', done);
+    picker.addEventListener('cancel', (e) => { e.preventDefault(); cancel(); }); // Esc
+    picker.addEventListener('click', (e) => { // backdrop
+      if (e.target !== picker) return;
+      const box = picker.getBoundingClientRect();
+      const inside = e.clientX >= box.left && e.clientX <= box.right && e.clientY >= box.top && e.clientY <= box.bottom;
+      if (!inside) cancel();
+    });
+    // double-click (or Enter on a cover) picks it straight away
+    stockRadios.forEach((radio) => {
+      radio.parentElement.addEventListener('dblclick', done);
+      radio.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); done(); } });
+    });
+  }
 
   ['dragenter', 'dragover'].forEach((t) => dropzone?.addEventListener(t, () => dropzone.classList.add('is-over')));
   ['dragleave', 'drop'].forEach((t) => dropzone?.addEventListener(t, () => dropzone.classList.remove('is-over')));

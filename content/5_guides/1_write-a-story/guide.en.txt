@@ -61,7 +61,7 @@ Steps:
   box: "4.22,45.88,60.62,8.25"
 -
   title: "Add the details"
-  text: "On the right, choose **Article** or **Blog post**, add a few **tags** separated by commas and, if you like, a **cover image**. Click the dotted box to pick a photo of up to 4 MB."
+  text: "On the right, choose **Article** or **Blog post**, add a few **tags** separated by commas and, if you like, a **cover image**. Click the dotted box to upload your own photo of up to 4 MB, or click **Choose from the library** to use one of the ready-made covers."
   callout: "Type, tags, cover image"
   image:
     - file://372633b2f77dd5b7

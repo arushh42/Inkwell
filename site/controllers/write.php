@@ -147,20 +147,49 @@ return function ($kirby, $page) {
                 ]);
             });
 
-            // optional cover upload
-            $upload = $kirby->request()->file('cover');
+            // optional cover: the writer's own upload, or a pick from the
+            // stock library. Without JS both can arrive; the upload wins.
+            $previous = $story->cover()->toFile();
+            $stockId  = (string)get('stockCover');
+            $upload   = $kirby->request()->file('cover');
+
+            // "cover" is shared by both languages, so it lives in the default file
+            $setCover = fn ($story, $file) => $story->update(
+                ['cover' => [$file->uuid()->toString()]],
+                $kirby->defaultLanguage()?->code()
+            );
+
             if ($upload && ($upload['error'] ?? UPLOAD_ERR_NO_FILE) === UPLOAD_ERR_OK) {
-                $story = $as(function () use ($story, $upload, $values) {
+                $story = $as(function () use ($story, $upload, $values, $setCover) {
                     $file = $story->createFile([
                         'source'   => $upload['tmp_name'],
                         'filename' => F::safeName($upload['name']),
                         'template' => 'cover',
                         'content'  => ['alt' => $values['title']],
                     ]);
-                    return $story->update(['cover' => [$file->uuid()->toString()]]);
+                    return $setCover($story, $file);
                 });
             } elseif ($upload && ($upload['error'] ?? 0) === UPLOAD_ERR_INI_SIZE) {
                 throw new Exception(t('write.error.image'));
+            } elseif ($stockId !== '' && $stockId !== inkwell_stock_cover_id($previous)) {
+                $stock = inkwell_stock_covers()[$stockId] ?? throw new Exception(t('write.error.stock'));
+                $story = $as(function () use ($story, $stock, $values, $setCover) {
+                    // copied (not linked) so the story folder stays self-contained
+                    $filename = 'cover-' . $stock['id'] . '.svg';
+                    $file     = $story->file($filename) ?? $story->createFile([
+                        'source'   => $stock['root'],
+                        'filename' => $filename,
+                        'template' => 'stock-cover',
+                        'content'  => ['alt' => tt('pub.cover.stock.alt', null, ['title' => $values['title']])],
+                    ]);
+                    return $setCover($story, $file);
+                });
+            }
+
+            // a replaced library cover is only a copy, so tidy it away
+            $current = $story->cover()->toFile();
+            if (inkwell_stock_cover_id($previous) !== null && $current?->id() !== $previous->id()) {
+                $as(fn () => $story->file($previous->filename())?->delete());
             }
 
             $target = match ($action) {
@@ -205,7 +234,10 @@ return function ($kirby, $page) {
         'saved'     => get('saved'),
         'welcome'   => get('welcome') !== null,
         'authors'   => $authors,
-        'cover'     => $story?->cover()->toFile(),
+        'cover'     => $cover = $story?->cover()->toFile(),
+        'stockCovers' => inkwell_stock_covers(),
+        // keep an unsaved library pick selected after a failed save
+        'stockCover'  => $error !== null && get('stockCover') ? (string)get('stockCover') : inkwell_stock_cover_id($cover),
         'drafts'    => $mine($all->drafts())->sortBy('modified', 'desc')->limit(8),
         'inReview'  => $mine($all->unlisted())->sortBy('modified', 'desc')->limit(8),
         'published' => $mine($all->listed())->sortBy('date', 'desc')->limit(5),

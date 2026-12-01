@@ -52,6 +52,55 @@ function inkwell_author_for(\Kirby\Cms\User|null $user): \Kirby\Cms\Page|null
 }
 
 /**
+ * The stock cover library (assets/covers, made by tools/covers/generate.cjs),
+ * keyed by id, in display order. Each entry: id, name (current language),
+ * url (cache-busted) and root (path on disk).
+ *
+ * @return array<string, array{id: string, name: string, url: string, root: string}>
+ */
+function inkwell_stock_covers(): array
+{
+    static $covers = null;
+
+    if ($covers !== null) {
+        return $covers;
+    }
+
+    $dir      = kirby()->root('index') . '/assets/covers';
+    $manifest = is_file($dir . '/covers.json') ? json_decode(file_get_contents($dir . '/covers.json'), true) : [];
+    $lang     = kirby()->language()?->code() ?? 'de';
+    $covers   = [];
+
+    foreach ($manifest ?: [] as $entry) {
+        $id = (string)($entry['id'] ?? '');
+        if (preg_match('/^[a-z0-9-]+$/', $id) !== 1 || !is_file($dir . '/' . $id . '.svg')) {
+            continue;
+        }
+        $covers[$id] = [
+            'id'   => $id,
+            'name' => $entry[$lang] ?? $entry['en'] ?? $id,
+            'url'  => asset_url('assets/covers/' . $id . '.svg'),
+            'root' => $dir . '/' . $id . '.svg',
+        ];
+    }
+
+    return $covers;
+}
+
+/**
+ * The library id of a story's cover file, or null if it was uploaded.
+ * Stock covers are stored as "cover-<id>.svg" with the stock-cover template.
+ */
+function inkwell_stock_cover_id(\Kirby\Cms\File|null $file): string|null
+{
+    if ($file === null || $file->template() !== 'stock-cover') {
+        return null;
+    }
+
+    return preg_match('/^cover-([a-z0-9-]+)\.svg$/', $file->filename(), $m) === 1 ? $m[1] : null;
+}
+
+/**
  * Finds a paper (published or not) by DOI, case-insensitively.
  */
 function inkwell_paper_by_doi(string $doi, \Kirby\Cms\Page|null $except = null): \Kirby\Cms\Page|null

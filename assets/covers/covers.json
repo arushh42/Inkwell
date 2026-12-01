@@ -1,0 +1,122 @@
+[
+  {
+    "id": "waves",
+    "de": "Wellen",
+    "en": "Waves"
+  },
+  {
+    "id": "arches",
+    "de": "Bögen",
+    "en": "Arches"
+  },
+  {
+    "id": "sheets",
+    "de": "Papierstapel",
+    "en": "Stack of pages"
+  },
+  {
+    "id": "sunset",
+    "de": "Sonne über Linien",
+    "en": "Sun over lines"
+  },
+  {
+    "id": "orbits",
+    "de": "Umlaufbahnen",
+    "en": "Orbits"
+  },
+  {
+    "id": "tiles",
+    "de": "Bauhaus-Kacheln",
+    "en": "Bauhaus tiles"
+  },
+  {
+    "id": "diagonals",
+    "de": "Diagonale Streifen",
+    "en": "Diagonal stripes"
+  },
+  {
+    "id": "squares",
+    "de": "Ineinander liegende Quadrate",
+    "en": "Nested squares"
+  },
+  {
+    "id": "halftone",
+    "de": "Rasterpunkte",
+    "en": "Halftone dots"
+  },
+  {
+    "id": "triangles",
+    "de": "Dreiecksmosaik",
+    "en": "Triangle mosaic"
+  },
+  {
+    "id": "checks",
+    "de": "Schachbrett",
+    "en": "Checkerboard"
+  },
+  {
+    "id": "halves",
+    "de": "Zwei Hälften",
+    "en": "Two halves"
+  },
+  {
+    "id": "chevrons",
+    "de": "Zickzack",
+    "en": "Zigzag"
+  },
+  {
+    "id": "target",
+    "de": "Zielscheibe",
+    "en": "Target"
+  },
+  {
+    "id": "bars",
+    "de": "Balken",
+    "en": "Bars"
+  },
+  {
+    "id": "confetti",
+    "de": "Konfetti",
+    "en": "Confetti"
+  },
+  {
+    "id": "books",
+    "de": "Bücherregal",
+    "en": "Bookshelf"
+  },
+  {
+    "id": "columns",
+    "de": "Zeitungsspalten",
+    "en": "Newspaper columns"
+  },
+  {
+    "id": "peaks",
+    "de": "Berge",
+    "en": "Mountains"
+  },
+  {
+    "id": "fan",
+    "de": "Fächer",
+    "en": "Fan"
+  },
+  {
+    "id": "steps",
+    "de": "Treppe",
+    "en": "Steps"
+  },
+  {
+    "id": "capsules",
+    "de": "Kapseln",
+    "en": "Capsules"
+  },
+  {
+    "id": "phases",
+    "de": "Mondphasen",
+    "en": "Moon phases"
+  },
+  {
+    "id": "crosses",
+    "de": "Pluszeichen",
+    "en": "Plus signs"
+  }
+]

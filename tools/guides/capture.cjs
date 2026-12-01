@@ -208,8 +208,8 @@ const GUIDES = [
         title: { en: 'Add the details', de: 'Angaben ergänzen' },
         callout: { en: 'Type, tags, cover image', de: 'Art, Schlagwörter, Titelbild' },
         text: {
-          en: 'On the right, choose **Article** or **Blog post**, add a few **tags** separated by commas and, if you like, a **cover image**. Click the dotted box to pick a photo of up to 4 MB.',
-          de: 'Wählen Sie rechts **Artikel** oder **Blogbeitrag**, ergänzen Sie ein paar **Schlagwörter** (mit Kommas getrennt) und auf Wunsch ein **Titelbild**. Klicken Sie dazu auf das gestrichelte Feld und wählen Sie ein Foto mit bis zu 4 MB.',
+          en: 'On the right, choose **Article** or **Blog post**, add a few **tags** separated by commas and, if you like, a **cover image**. Click the dotted box to upload your own photo of up to 4 MB, or click **Choose from the library** to use one of the ready-made covers.',
+          de: 'Wählen Sie rechts **Artikel** oder **Blogbeitrag**, ergänzen Sie ein paar **Schlagwörter** (mit Kommas getrennt) und auf Wunsch ein **Titelbild**. Klicken Sie auf das gestrichelte Feld, um ein eigenes Foto mit bis zu 4 MB hochzuladen, oder auf **Aus der Bibliothek wählen**, um eines der fertigen Titelbilder zu nehmen.',
         },
         alt: { en: 'The publishing panel with type, tags and cover image.', de: 'Der Bereich Veröffentlichung mit Art, Schlagwörtern und Titelbild.' },
         async before({ page }) {

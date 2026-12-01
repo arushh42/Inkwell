@@ -124,18 +124,55 @@ $original = $versions[0] ?? null;
           <p class="field__help"><?= t('pub.tags.help') ?></p>
         </div>
 
+        <?php $preview = $stockCovers[$stockCover ?? '']['url'] ?? $cover?->resize(600)->url() ?>
         <div class="field">
           <span class="field__label"><?= t('pub.cover') ?></span>
-          <label class="dropzone <?= e($cover, 'has-image') ?>" data-dropzone>
+          <label class="dropzone <?= e($preview, 'has-image') ?>" data-dropzone>
             <input type="file" name="cover" accept="image/jpeg,image/png,image/webp,image/avif" data-cover-input>
-            <img src="<?= $cover ? $cover->resize(600)->url() : '' ?>" alt="" data-cover-preview <?= e(!$cover, 'hidden') ?>>
+            <img src="<?= $preview ?? '' ?>" alt="" data-cover-preview <?= e(!$preview, 'hidden') ?>>
             <span class="dropzone__hint">
               <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="m21 16-5-5-9 9"/></svg>
-              <?= $cover ? t('pub.cover.replace') : t('pub.cover.add') ?>
+              <span data-cover-hint><?= $preview ? t('pub.cover.replace') : t('pub.cover.add') ?></span>
             </span>
           </label>
+          <?php if ($stockCovers && !$readOnly): ?>
+            <button class="cover-library-btn" type="button" data-cover-library>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>
+              <?= t('pub.cover.library') ?>
+            </button>
+          <?php endif ?>
           <p class="field__help"><?= t('pub.cover.help') ?></p>
         </div>
+
+        <?php if ($stockCovers && !$readOnly): ?>
+          <dialog class="cover-picker" aria-labelledby="cover-picker-title" data-cover-picker>
+            <div class="cover-picker__head">
+              <div>
+                <h2 class="cover-picker__title" id="cover-picker-title"><?= t('picker.title') ?></h2>
+                <p class="cover-picker__intro"><?= t('picker.intro') ?></p>
+              </div>
+              <button class="icon-btn" type="button" data-picker-cancel aria-label="<?= esc(t('picker.close'), 'attr') ?>">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+              </button>
+            </div>
+            <div class="cover-picker__body">
+              <fieldset class="cover-picker__grid">
+                <legend class="visually-hidden"><?= t('picker.title') ?></legend>
+                <?php foreach ($stockCovers as $item): ?>
+                  <label class="cover-option">
+                    <input type="radio" name="stockCover" value="<?= esc($item['id'], 'attr') ?>" <?= e($item['id'] === $stockCover, 'checked') ?>>
+                    <img src="<?= $item['url'] ?>" alt="" width="1600" height="1000" loading="lazy">
+                    <span><?= esc($item['name']) ?></span>
+                  </label>
+                <?php endforeach ?>
+              </fieldset>
+            </div>
+            <div class="cover-picker__foot">
+              <button class="btn btn--small" type="button" data-picker-cancel><?= t('picker.cancel') ?></button>
+              <button class="btn btn--small btn--accent" type="button" data-picker-done><?= t('picker.done') ?></button>
+            </div>
+          </dialog>
+        <?php endif ?>
 
         <div class="publish-card__actions">
           <?php if ($readOnly): ?>
@@ -212,6 +249,7 @@ $original = $versions[0] ?? null;
     'link'      => t('js.link'),
     'linkBad'   => t('js.link.invalid'),
     'imageBig'  => t('js.image.big'),
+    'coverReplace' => t('pub.cover.replace'),
     'empty'     => t('js.empty'),
 ], JSON_UNESCAPED_UNICODE | JSON_HEX_TAG) ?>;</script>
 <script src="<?= asset_url('assets/js/editor.js') ?>" defer></script>

@@ -61,7 +61,7 @@ Steps:
   box: "4.22,45.88,60.62,8.25"
 -
   title: "Angaben ergänzen"
-  text: "Wählen Sie rechts **Artikel** oder **Blogbeitrag**, ergänzen Sie ein paar **Schlagwörter** (mit Kommas getrennt) und auf Wunsch ein **Titelbild**. Klicken Sie dazu auf das gestrichelte Feld und wählen Sie ein Foto mit bis zu 4 MB."
+  text: "Wählen Sie rechts **Artikel** oder **Blogbeitrag**, ergänzen Sie ein paar **Schlagwörter** (mit Kommas getrennt) und auf Wunsch ein **Titelbild**. Klicken Sie auf das gestrichelte Feld, um ein eigenes Foto mit bis zu 4 MB hochzuladen, oder auf **Aus der Bibliothek wählen**, um eines der fertigen Titelbilder zu nehmen."
   callout: "Art, Schlagwörter, Titelbild"
   image:
     - file://e68432cdc01fedab

@@ -1,0 +1,15 @@
+# A cover picked from the stock library (assets/covers) in the writing
+# studio. The SVG is copied into the story folder, so it renders and syncs
+# like any uploaded cover.
+title: Stock cover
+accept:
+  mime: image/svg+xml
+  extension: svg
+fields:
+  alt:
+    label: Alt text
+    type: text
+    required: true
+  caption:
+    label: Caption / credit
+    type: text
