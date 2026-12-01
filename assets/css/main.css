@@ -772,9 +772,8 @@ svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width:
 }
 .cover-picker[open] { display: flex; }
 .cover-picker::backdrop { background: rgb(26 24 20 / .6); }
-.cover-picker__head { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; padding: 24px 28px 18px; border-bottom: 2px solid var(--edge); }
+.cover-picker__head { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 24px 28px 18px; border-bottom: 2px solid var(--edge); }
 .cover-picker__title { margin: 0; font: 400 32px/1.1 var(--serif); letter-spacing: -.02em; }
-.cover-picker__intro { margin: 6px 0 0; font: 400 13px var(--mono); color: var(--ink-3); }
 .cover-picker .icon-btn { flex: 0 0 auto; background: transparent; cursor: pointer; }
 .cover-picker__body { flex: 1 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain; }
 .cover-picker__grid {

@@ -193,7 +193,6 @@ return [
     'pub.cover.library'  => 'Choose from the library',
     'pub.cover.stock.alt' => 'Abstract illustration for “{title}”',
     'picker.title'       => 'Cover library',
-    'picker.intro'       => 'Abstract covers in the Inkwell style. Free to use on any story.',
     'picker.close'       => 'Close',
     'picker.cancel'      => 'Cancel',
     'picker.done'        => 'Use this cover',

@@ -193,7 +193,6 @@ return [
     'pub.cover.library'  => 'Aus der Bibliothek wählen',
     'pub.cover.stock.alt' => 'Abstrakte Illustration zu „{title}“',
     'picker.title'       => 'Titelbild-Bibliothek',
-    'picker.intro'       => 'Abstrakte Titelbilder im Inkwell-Stil. Für jede Geschichte frei verwendbar.',
     'picker.close'       => 'Schließen',
     'picker.cancel'      => 'Abbrechen',
     'picker.done'        => 'Dieses Bild verwenden',

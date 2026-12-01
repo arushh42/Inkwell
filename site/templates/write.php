@@ -147,10 +147,7 @@ $original = $versions[0] ?? null;
         <?php if ($stockCovers && !$readOnly): ?>
           <dialog class="cover-picker" aria-labelledby="cover-picker-title" data-cover-picker>
             <div class="cover-picker__head">
-              <div>
-                <h2 class="cover-picker__title" id="cover-picker-title"><?= t('picker.title') ?></h2>
-                <p class="cover-picker__intro"><?= t('picker.intro') ?></p>
-              </div>
+              <h2 class="cover-picker__title" id="cover-picker-title"><?= t('picker.title') ?></h2>
               <button class="icon-btn" type="button" data-picker-cancel aria-label="<?= esc(t('picker.close'), 'attr') ?>">
                 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
               </button>
