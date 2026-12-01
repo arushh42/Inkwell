@@ -29,6 +29,7 @@ return [
     'footer.read'        => 'Lesen',
     'footer.follow'      => 'Folgen',
     'footer.rss'         => 'RSS-Feed',
+    'footer.source'      => 'Quellcode auf GitHub',
     'feed.kicker'        => 'RSS-Feed',
     'feed.title'         => 'Inkwell per *RSS* folgen',
     'feed.intro'         => 'Das ist der RSS-Feed von Inkwell. Tragen Sie die Adresse in einen Feedreader ein, dann sehen Sie neue Beiträge und Paper, sobald sie erscheinen.',

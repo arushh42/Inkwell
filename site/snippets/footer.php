@@ -25,7 +25,14 @@
           <p class="kicker"><?= t('footer.follow') ?></p>
           <a href="<?= lurl('feed.xml') ?>"><?= t('footer.rss') ?></a>
           <?php foreach ($site->social()->toStructure() as $link): ?>
-            <a href="<?= $link->url()->esc('attr') ?>" rel="me noopener"><?= ucfirst($link->platform()->esc()) ?></a>
+            <?php
+            $platform = $link->platform()->value();
+            // a link to one GitHub repository (not a profile) is the site's source code
+            $label = $platform === 'github' && preg_match('#^https://github\.com/[^/]+/[^/]+/?$#', $link->url()->value())
+                ? t('footer.source')
+                : (['github' => 'GitHub', 'linkedin' => 'LinkedIn', 'x' => 'X'][$platform] ?? ucfirst($platform));
+            ?>
+            <a href="<?= $link->url()->esc('attr') ?>" rel="me noopener"><?= esc($label) ?></a>
           <?php endforeach ?>
           <a href="<?= $kirby->user() ? lurl('write') : lurl('login') ?>"><?= $kirby->user() ? t('footer.cta.write') : t('footer.signin') ?></a>
         </nav>

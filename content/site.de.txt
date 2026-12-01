@@ -14,4 +14,4 @@ Social:
 
 - 
   platform: github
-  url: https://github.com/
+  url: https://github.com/arushh42/Inkwell
