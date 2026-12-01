@@ -66,7 +66,7 @@ Steps:
   image:
     - file://372633b2f77dd5b7
   url: "inkwellpress.vercel.app/en/write"
-  box: "69.06,1.38,27.81,97.26"
+  box: "71.09,12.80,23.75,73.13"
 -
   title: "Submit it"
   text: "When you’re happy with it, click **Submit for review**. If you’re not finished yet, click **Save draft** and come back later. An editor reads every story before it goes online."
@@ -74,7 +74,7 @@ Steps:
   image:
     - file://43b1df51fa60a8e4
   url: "inkwellpress.vercel.app/en/write"
-  box: "70.94,46.05,23.75,7.38"
+  box: "71.09,46.55,23.75,7.38"
 -
   title: "Keep track of it"
   text: "Your story now appears under **Submitted** in the list on the right. You can keep editing it until an editor publishes it, or **withdraw** it to turn it back into a draft. Once it is published, it appears on the site with your name."

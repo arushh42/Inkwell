@@ -66,7 +66,7 @@ Steps:
   image:
     - file://e68432cdc01fedab
   url: "inkwellpress.vercel.app/de/write"
-  box: "69.06,1.38,27.81,97.26"
+  box: "71.09,12.80,23.75,73.13"
 -
   title: "Einreichen"
   text: "Wenn Sie zufrieden sind, klicken Sie auf **Zur Prüfung einreichen**. Sind Sie noch nicht fertig, klicken Sie auf **Entwurf speichern** und machen später weiter. Die Redaktion liest jeden Beitrag, bevor er online geht."
@@ -74,7 +74,7 @@ Steps:
   image:
     - file://4a7358b6bc943c4e
   url: "inkwellpress.vercel.app/de/write"
-  box: "70.94,46.05,23.75,7.38"
+  box: "71.09,46.55,23.75,7.38"
 -
   title: "Den Überblick behalten"
   text: "Ihr Beitrag steht jetzt rechts in der Liste unter **Eingereicht**. Bis die Redaktion ihn veröffentlicht, können Sie weiter daran arbeiten oder ihn **zurückziehen**, dann ist er wieder ein Entwurf. Nach der Veröffentlichung erscheint er mit Ihrem Namen auf der Website."

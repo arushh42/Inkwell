@@ -55,18 +55,34 @@ async function login(page, { email, password }) {
   await Promise.all([page.waitForNavigation(), page.click('button[type=submit]')]);
 }
 
-/** Scrolls the target into view, screenshots the viewport, measures the target. */
-async function shoot(page, guideDir, n, slug, target) {
+/**
+ * Scrolls the target into view, screenshots the viewport, measures the target.
+ * With targetEnd, the highlight spans from target to targetEnd (for a region
+ * of a card that is taller than the viewport).
+ */
+async function shoot(page, guideDir, n, slug, target, targetEnd) {
   await page.evaluate(() => document.fonts.ready);
   const el = await page.waitForSelector(target, { visible: true });
-  await el.evaluate((e) => e.scrollIntoView({ block: 'center', inline: 'nearest' }));
+  const end = targetEnd ? await page.waitForSelector(targetEnd, { visible: true }) : el;
+  if (targetEnd) {
+    // put the start of the region just below the sticky header
+    await el.evaluate((e) => window.scrollBy(0, e.getBoundingClientRect().top - 110));
+  } else {
+    await el.evaluate((e) => e.scrollIntoView({ block: 'center', inline: 'nearest' }));
+  }
   await sleep(400);
 
   const pad = 8;
-  const r = await el.evaluate((e) => {
+  const rect = (handle) => handle.evaluate((e) => {
     const b = e.getBoundingClientRect();
-    return { x: b.x, y: b.y, w: b.width, h: b.height };
+    return { left: b.left, top: b.top, right: b.right, bottom: b.bottom };
   });
+  const [a, b] = [await rect(el), await rect(end)];
+  const r = {
+    x: Math.min(a.left, b.left), y: Math.min(a.top, b.top),
+    w: Math.max(a.right, b.right) - Math.min(a.left, b.left),
+    h: Math.max(a.bottom, b.bottom) - Math.min(a.top, b.top),
+  };
   const x = Math.max(0, r.x - pad), y = Math.max(0, r.y - pad);
   const w = Math.min(VIEWPORT.width - x, r.w + pad * 2), h = Math.min(VIEWPORT.height - y, r.h + pad * 2);
   const box = [x / VIEWPORT.width, y / VIEWPORT.height, w / VIEWPORT.width, h / VIEWPORT.height]
@@ -204,7 +220,7 @@ const GUIDES = [
         },
       },
       {
-        slug: 'details', target: '.publish-card',
+        slug: 'details', target: '.publish-card fieldset.field', targetEnd: '.publish-card .field:has([data-cover-library])',
         title: { en: 'Add the details', de: 'Angaben ergänzen' },
         callout: { en: 'Type, tags, cover image', de: 'Art, Schlagwörter, Titelbild' },
         text: {
@@ -215,6 +231,13 @@ const GUIDES = [
         async before({ page }) {
           await page.click('#tags');
           await page.keyboard.type(L(SAMPLE.tags), { delay: 5 });
+          // pick a cover from the library, so the screenshot shows one
+          await page.click('[data-cover-library]');
+          await page.waitForSelector('[data-cover-picker][open]');
+          await page.click('.cover-option:has(input[value="sheets"])');
+          await page.click('[data-picker-done]');
+          await page.waitForFunction(() => !document.querySelector('[data-cover-preview]').hidden);
+          await page.evaluate(() => document.querySelector('[data-cover-preview]').decode());
         },
       },
       {
@@ -396,7 +419,7 @@ function writeFields(file, fields) {
         signedIn = true;
       }
       if (step.before) await step.before({ page, state });
-      const shot = await shoot(page, dir, i + 1, step.slug, step.target);
+      const shot = await shoot(page, dir, i + 1, step.slug, step.target, step.targetEnd);
       if (step.after) await step.after({ page, state });
       if (step.slug === 'sign-up') signedIn = true;
 
