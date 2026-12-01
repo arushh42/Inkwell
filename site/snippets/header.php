@@ -8,7 +8,7 @@ $template    = $page->intendedTemplate()->name();
 $isReading   = in_array($template, ['story', 'paper'], true);
 $issue       = page('stories')?->children()->listed()->count() ?? 0;
 $lang        = $kirby->language();
-$virtual     = in_array($template, ['write', 'add-paper', 'login', 'signup'], true);
+$virtual     = in_array($template, ['write', 'add-paper', 'login', 'signup', 'feed'], true);
 $versions    = $virtual ? ['de', 'en'] : inkwell_versions($page);
 $fallback    = !$virtual && !in_array($lang->code(), $versions, true);
 ?>

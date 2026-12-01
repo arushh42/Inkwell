@@ -29,6 +29,16 @@ return [
     'footer.read'        => 'Lesen',
     'footer.follow'      => 'Folgen',
     'footer.rss'         => 'RSS-Feed',
+    'feed.kicker'        => 'RSS-Feed',
+    'feed.title'         => 'Inkwell per *RSS* folgen',
+    'feed.intro'         => 'Das ist der RSS-Feed von Inkwell. Tragen Sie die Adresse in einen Feedreader ein, dann sehen Sie neue Beiträge und Paper, sobald sie erscheinen.',
+    'feed.address'       => 'Adresse des Feeds',
+    'feed.copy'          => 'Kopieren',
+    'feed.copied'        => 'Kopiert',
+    'feed.help'          => 'Wählen Sie in Ihrem Feedreader „Abonnieren“ oder „Feed hinzufügen“ und fügen Sie die Adresse ein.',
+    'feed.apps'          => 'Noch keinen Feedreader? Kostenlos sind zum Beispiel *NetNewsWire* (Mac, iPhone, iPad) und *Feedly* (im Browser).',
+    'feed.latest'        => 'Gerade im Feed',
+    'feed.paper'         => 'Paper',
     'footer.signin'      => 'Anmelden',
 
     // Startseite

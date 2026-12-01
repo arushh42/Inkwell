@@ -135,6 +135,29 @@ function inkwell_rate_limit(string $action, int $max, int $seconds): bool
 }
 
 /**
+ * What the RSS feed lists: the 20 newest published stories and papers that
+ * exist in the current language.
+ */
+function inkwell_feed_items(): Pages
+{
+    return site()->find('stories')->children()->listed()
+        ->add(site()->find('papers')->children()->listed())
+        ->filter(fn ($p) => inkwell_is_translated($p))
+        ->sortBy('date', 'desc')
+        ->limit(20);
+}
+
+/**
+ * True when a person opened the URL in a browser tab (as opposed to a feed
+ * reader or crawler fetching it). Browsers send "Sec-Fetch-Dest: document"
+ * for page navigations; reader apps and servers never do.
+ */
+function inkwell_is_browser_visit(): bool
+{
+    return strtolower((string)kirby()->request()->header('Sec-Fetch-Dest')) === 'document';
+}
+
+/**
  * Inkwell core plugin: publication-specific helpers, routes and feeds.
  */
 Kirby::plugin('inkwell/core', [
@@ -435,20 +458,31 @@ Kirby::plugin('inkwell/core', [
 
         /**
          * RSS 2.0 feed per language: /de/feed.xml, /en/feed.xml.
+         *
+         * Feed readers get the XML. A person who clicks the RSS link gets a
+         * page in the site design that explains what to do with the address,
+         * because browsers don't display RSS (Safari hands it to a feed app,
+         * or offers the App Store if there is none).
          */
         [
             'pattern'  => 'feed.xml',
             'language' => '*',
+            'method'   => 'GET|HEAD',
             'action'   => function ($language) {
-                $items = site()->find('stories')->children()->listed()
-                    ->add(site()->find('papers')->children()->listed())
-                    ->filter(fn ($p) => inkwell_is_translated($p))
-                    ->sortBy('date', 'desc')
-                    ->limit(20);
+                // the same URL answers differently, so shared caches must keep both
+                kirby()->response()->header('Vary', 'Sec-Fetch-Dest');
 
-                $xml = snippet('feed', ['items' => $items], true);
+                if (inkwell_is_browser_visit()) {
+                    return Page::factory([
+                        'slug'     => 'feed.xml',
+                        'template' => 'feed',
+                        'content'  => ['title' => strip_tags(kti(t('feed.title')))],
+                    ]);
+                }
 
-                return new Response($xml, 'application/rss+xml');
+                $xml = snippet('feed', ['items' => inkwell_feed_items()], true);
+
+                return new Response($xml, 'application/rss+xml', 200, ['Vary' => 'Sec-Fetch-Dest']);
             },
         ],
 
@@ -458,6 +492,7 @@ Kirby::plugin('inkwell/core', [
         [
             'pattern'  => 'papers/(:any).bib',
             'language' => '*',
+            'method'   => 'GET|HEAD',
             'action'   => function ($language, string $slug) {
                 $paper = page('papers/' . $slug);
 
@@ -476,6 +511,7 @@ Kirby::plugin('inkwell/core', [
          */
         [
             'pattern' => 'sitemap.xml',
+            'method'  => 'GET|HEAD',
             'action'  => function () {
                 $pages = site()->index()->listed()
                     ->filter(fn ($p) => $p->intendedTemplate()->name() !== 'search');
@@ -493,6 +529,7 @@ Kirby::plugin('inkwell/core', [
          */
         [
             'pattern' => '(:all)',
+            'method'  => 'GET|HEAD',
             'action'  => function (string $path = '') {
                 $first = explode('/', $path)[0];
                 $skip  = ['', 'de', 'en', 'panel', 'api', 'media', 'assets', 'sitemap.xml'];

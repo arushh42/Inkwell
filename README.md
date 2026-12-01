@@ -13,7 +13,8 @@ Editors sign in to the Kirby Panel, write in a block editor, attach PDFs, and pu
 - Author profiles listing each author's stories and papers
 - Full-text search across stories, papers and authors
 - Filter by tag (`/stories/tag:PHP`), by type (`/stories/kind:blog`) and by paper keyword
-- RSS feed (`/feed.xml`), XML sitemap (`/sitemap.xml`), Open Graph meta tags
+- RSS feed per language (`/de/feed.xml`, `/en/feed.xml`). Feed readers get the XML; opening the link in a browser shows a page in the site design with the address to copy, since browsers don't display RSS themselves
+- XML sitemap (`/sitemap.xml`), Open Graph meta tags
 - Responsive layout, dark mode, accessible markup (skip link, landmarks, focus styles)
 
 **For editors: the writing studio at `/write`**
